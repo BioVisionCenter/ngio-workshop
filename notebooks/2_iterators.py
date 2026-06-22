@@ -22,8 +22,9 @@ app = marimo.App(
 
 @app.cell
 def _():
-    import marimo as mo
     from pathlib import Path
+
+    import marimo as mo
 
     return Path, mo
 
@@ -101,15 +102,14 @@ def _():
 
 @app.cell(hide_code=True)
 def _(plt):
+    import numpy as np
     from matplotlib import colors as _colors
     from matplotlib.patches import Rectangle as _Rectangle
-    import numpy as np
 
     _BVC_TEAL = "#3DBDB8"
     _cycled = np.random.rand(1000, 3)
     _cycled[0] = [0, 0, 0]  # background is always black
     _LABEL_CMAP = _colors.ListedColormap(_cycled)
-
 
     def _add_scale_bar(ax, pixel_size_um, length_um=50.0):
         bar_px = length_um / pixel_size_um
@@ -137,7 +137,6 @@ def _(plt):
             fontweight="bold",
         )
 
-
     def plot_image(
         ome_zarr,
         path="0",
@@ -158,25 +157,16 @@ def _(plt):
 
         if label is not None:
             lbl = ome_zarr.get_label(label, path=path)
-            label_kwargs = {
-                k: v for k, v in kwargs.items() if k != "channel_selection"
-            }
+            label_kwargs = {k: v for k, v in kwargs.items() if k != "channel_selection"}
             lbl_img = lbl.get_as_numpy(**label_kwargs)
-            ax.imshow(
-                lbl_img, cmap=_LABEL_CMAP, interpolation="nearest", alpha=0.5
-            )
+            ax.imshow(lbl_img, cmap=_LABEL_CMAP, interpolation="nearest", alpha=0.5)
 
         if roi_table is not None:
             table = ome_zarr.get_generic_roi_table(roi_table)
             for roi in table.rois():
                 px_roi = roi.to_pixel(pixel_size=image.pixel_size)
                 xs, ys = px_roi.get("x"), px_roi.get("y")
-                if (
-                    xs is None
-                    or ys is None
-                    or xs.start is None
-                    or ys.start is None
-                ):
+                if xs is None or ys is None or xs.start is None or ys.start is None:
                     continue
                 ax.add_patch(
                     _Rectangle(
@@ -190,9 +180,7 @@ def _(plt):
                 )
 
         if scale_bar_um is not None and getattr(image.pixel_size, "x", None):
-            _add_scale_bar(
-                ax, pixel_size_um=image.pixel_size.x, length_um=scale_bar_um
-            )
+            _add_scale_bar(ax, pixel_size_um=image.pixel_size.x, length_um=scale_bar_um)
 
         fig.tight_layout()
         plt.show()
@@ -224,7 +212,6 @@ def _(mo):
         class FN multiscaleStyle
         class CONS tableStyle
     """)
-
 
     iter_t_run_graph = mo.mermaid(r"""
     graph LR
@@ -354,9 +341,7 @@ def _(Path):
 
     data_dir = Path("data")
     data_dir.mkdir(exist_ok=True)
-    hcs_path = download_ome_zarr_dataset(
-        "CardiomyocyteTinyMip", download_dir=data_dir
-    )
+    hcs_path = download_ome_zarr_dataset("CardiomyocyteTinyMip", download_dir=data_dir)
     image_path = hcs_path / "B" / "03" / "0"
     ome_zarr = ngio.open_ome_zarr_container(image_path)
 
@@ -401,7 +386,6 @@ def _(np):
     from skimage.filters import threshold_otsu
     from skimage.morphology import remove_small_objects
     from skimage.segmentation import watershed
-
 
     def basic_segmentation(image_data):
         # Smooth → Otsu threshold → distance transform → seeded watershed → cleanup
@@ -501,7 +485,6 @@ def _(
     from matplotlib.patches import Rectangle
     from ngio.tables import RoiTable
 
-
     def _brush_extent(selections):
         if not selections:
             return None
@@ -511,7 +494,6 @@ def _(
                 if len(_xs) == 2 and len(_ys) == 2:
                     return tuple(_xs), tuple(_ys)
         return None
-
 
     _prev = iter_get_rois()
     if iter_reset_btn.value:
@@ -541,12 +523,8 @@ def _(
                 ngio.Roi(
                     name=f"user_roi_{_i}",
                     slices=[
-                        ngio.RoiSlice(
-                            axis_name="x", start=float(_x), length=float(_w)
-                        ),
-                        ngio.RoiSlice(
-                            axis_name="y", start=float(_y), length=float(_h)
-                        ),
+                        ngio.RoiSlice(axis_name="x", start=float(_x), length=float(_w)),
+                        ngio.RoiSlice(axis_name="y", start=float(_y), length=float(_h)),
                         ngio.RoiSlice(axis_name="z", start=0.0, length=1.0),
                     ],
                     space="pixel",
@@ -661,7 +639,7 @@ def _(iter_t_run_graph, mo):
     ### 3.3 Unique labels via an output transform
 
     `SegmentationIterator` accepts a list of `output_transforms` that run on
-    every patch *before* it is written to disk. 
+    every patch *before* it is written to disk.
 
     {iter_t_run_graph}
 
@@ -688,7 +666,6 @@ def _(
     # each patch's labels above the previous high-water mark — turning the
     # per-patch IDs into globally unique ones.
 
-
     class UniqueLabelOffset:
         """Shift every patch's labels above the running max so IDs stay unique."""
 
@@ -701,7 +678,6 @@ def _(
             if mask.any():
                 self.max_label = int(array.max())
             return array
-
 
     naive_unique_count = len(
         np.unique(nuc_label.get_as_numpy(axes_order=["y", "x"], z=0))

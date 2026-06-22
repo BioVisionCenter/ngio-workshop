@@ -17,8 +17,9 @@ app = marimo.App(width="full", auto_download=["html"])
 
 @app.cell
 def _():
-    import marimo as mo
     from pathlib import Path
+
+    import marimo as mo
 
     return Path, mo
 
@@ -207,9 +208,7 @@ def _(Path):
 
     data_dir = Path("data")
     data_dir.mkdir(exist_ok=True)
-    hcs_path = download_ome_zarr_dataset(
-        "CardiomyocyteTiny", download_dir=data_dir
-    )
+    hcs_path = download_ome_zarr_dataset("CardiomyocyteTiny", download_dir=data_dir)
     image_path = hcs_path / "B" / "03" / "0"
     ome_zarr_container = ngio.open_ome_zarr_container(image_path)
     image = ome_zarr_container.get_image()
@@ -295,7 +294,8 @@ def _(mo):
 
 @app.cell
 def _():
-    from ngio import create_ome_zarr_from_array, create_empty_ome_zarr
+    from ngio import create_empty_ome_zarr, create_ome_zarr_from_array
+
     # TODOs Create a sample image container
     return
 
@@ -408,8 +408,9 @@ def _(mo):
 
 @app.cell
 def _():
-    from ngio.tables import RoiTable, MaskingRoiTable, FeatureTable
     import pandas as pd
+    from ngio.tables import FeatureTable, MaskingRoiTable, RoiTable
+
     # TODOs Create a couple of sample tables
     return FeatureTable, pd
 
@@ -485,7 +486,6 @@ def _(ngio, np, plt):
     _cycled[0] = [0, 0, 0]  # background is always black
     _LABEL_CMAP = _colors.ListedColormap(_cycled)
 
-
     def _add_scale_bar(ax, pixel_size_um, length_um=50.0):
         bar_px = length_um / pixel_size_um
         x_max = ax.get_xlim()[1]
@@ -512,7 +512,6 @@ def _(ngio, np, plt):
             fontweight="bold",
         )
 
-
     def plot_image(
         ome_zarr,
         path="0",
@@ -533,25 +532,16 @@ def _(ngio, np, plt):
 
         if label is not None:
             lbl = ome_zarr.get_label(label, path=path)
-            label_kwargs = {
-                k: v for k, v in kwargs.items() if k != "channel_selection"
-            }
+            label_kwargs = {k: v for k, v in kwargs.items() if k != "channel_selection"}
             lbl_img = lbl.get_as_numpy(**label_kwargs)
-            ax.imshow(
-                lbl_img, cmap=_LABEL_CMAP, interpolation="nearest", alpha=0.5
-            )
+            ax.imshow(lbl_img, cmap=_LABEL_CMAP, interpolation="nearest", alpha=0.5)
 
         if roi_table is not None:
             table = ome_zarr.get_generic_roi_table(roi_table)
             for roi in table.rois():
                 px_roi = roi.to_pixel(pixel_size=image.pixel_size)
                 xs, ys = px_roi.get("x"), px_roi.get("y")
-                if (
-                    xs is None
-                    or ys is None
-                    or xs.start is None
-                    or ys.start is None
-                ):
+                if xs is None or ys is None or xs.start is None or ys.start is None:
                     continue
                 ax.add_patch(
                     _Rectangle(
@@ -565,17 +555,12 @@ def _(ngio, np, plt):
                 )
 
         if scale_bar_um is not None and getattr(image.pixel_size, "x", None):
-            _add_scale_bar(
-                ax, pixel_size_um=image.pixel_size.x, length_um=scale_bar_um
-            )
+            _add_scale_bar(ax, pixel_size_um=image.pixel_size.x, length_um=scale_bar_um)
 
         fig.tight_layout()
         plt.show()
 
-
-    def compare_containers(
-        orig: ngio.OmeZarrContainer, deriv: ngio.OmeZarrContainer
-    ):
+    def compare_containers(orig: ngio.OmeZarrContainer, deriv: ngio.OmeZarrContainer):
         attrs = ("levels", "level_paths", "is_3d", "channel_labels")
         rows = [
             "| Attribute | Original | Derived |  |",
@@ -713,7 +698,6 @@ def _(derived_image, derived_ome_zarr, np, plot_image):
     from skimage.morphology import remove_small_objects
     from skimage.segmentation import watershed
 
-
     def basic_segmentation(image_data):
         # Smooth → Otsu threshold → distance transform → seeded watershed → cleanup
         image_data = ndi.gaussian_filter(image_data, sigma=4)
@@ -726,16 +710,13 @@ def _(derived_image, derived_ome_zarr, np, plot_image):
         seg = remove_small_objects(seg, max_size=500)
         return seg
 
-
     image_data = derived_image.get_as_numpy(
         channel_selection="DAPI-MIP", axes_order="yx"
     )
     segmentation_mask = basic_segmentation(image_data)
 
     # Derive a new label and write the segmentation mask back to the OME-Zarr
-    derived_label = derived_ome_zarr.derive_label(
-        "basic_segmentation", overwrite=True
-    )
+    derived_label = derived_ome_zarr.derive_label("basic_segmentation", overwrite=True)
     derived_label.set_array(segmentation_mask, axes_order="yx")
     derived_label.consolidate()
 
@@ -747,9 +728,7 @@ def _(derived_image, derived_ome_zarr, np, plot_image):
     )
 
     # Build one bounding ROI per labelled nucleus and store it on the container.
-    roi_table = derived_ome_zarr.build_masking_roi_table(
-        label="basic_segmentation"
-    )
+    roi_table = derived_ome_zarr.build_masking_roi_table(label="basic_segmentation")
     derived_ome_zarr.add_table(
         name="basic_segmentation_ROI_table",
         table=roi_table,
@@ -790,10 +769,7 @@ def _(derived_ome_zarr):
 def _(FeatureTable, derived_image, derived_label, derived_ome_zarr, np, pd):
     from skimage.measure import regionprops_table
 
-
-    def compute_region_props(
-        segmentation_mask: np.ndarray, image_data: np.ndarray
-    ):
+    def compute_region_props(segmentation_mask: np.ndarray, image_data: np.ndarray):
         props = regionprops_table(
             segmentation_mask,
             intensity_image=image_data,
@@ -809,7 +785,6 @@ def _(FeatureTable, derived_image, derived_label, derived_ome_zarr, np, pd):
             ),
         )
         return pd.DataFrame(props)
-
 
     segmentation_mask2 = derived_label.get_as_numpy(axes_order="yx")
     image_data2 = derived_image.get_as_numpy(
@@ -907,9 +882,7 @@ def _(
 ):
     _selection = feature_chart.value
     _selection = (
-        _selection.reset_index()
-        if _selection is not None and len(_selection)
-        else None
+        _selection.reset_index() if _selection is not None and len(_selection) else None
     )
     _selected_labels = (
         _selection["label"].tolist()

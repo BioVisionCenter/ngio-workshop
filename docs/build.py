@@ -39,13 +39,26 @@ def export_notebook(py_path: Path, out_html: Path) -> bool:
     # Strip layout_file before export — marimo inlines it as a data URI on every
     # save, which then breaks inline_layout_file() during export (it tries to
     # open the data URI string as a file path).
-    content = re.sub(r'\s*layout_file\s*=\s*(?:"[^"]*"|\'[^\']*\'),?\n', '\n', py_path.read_text())
-    with tempfile.NamedTemporaryFile(suffix=".py", mode="w", dir=py_path.parent, delete=False) as tmp:
+    content = re.sub(
+        r'\s*layout_file\s*=\s*(?:"[^"]*"|\'[^\']*\'),?\n', "\n", py_path.read_text()
+    )
+    with tempfile.NamedTemporaryFile(
+        suffix=".py", mode="w", dir=py_path.parent, delete=False
+    ) as tmp:
         tmp.write(content)
         tmp_path = Path(tmp.name)
     try:
         result = subprocess.run(
-            ["uvx", "marimo", "export", "html", "--sandbox", str(tmp_path), "-o", str(out_html)],
+            [
+                "uvx",
+                "marimo",
+                "export",
+                "html",
+                "--sandbox",
+                str(tmp_path),
+                "-o",
+                str(out_html),
+            ],
             capture_output=True,
             text=True,
         )
@@ -65,11 +78,11 @@ def inject_notebooks(notebooks: list[dict]) -> None:
         f'            <span class="nb-num">{nb["number"]}</span>\n'
         f'            <span class="nb-title">{nb["title"]}</span>\n'
         f'            <span class="nb-arrow">&#8594;</span>\n'
-        f'          </a>\n'
+        f"          </a>\n"
         f'          <a class="nb-molab-btn" href="{nb["molab_url"]}" target="_blank" rel="noopener">\n'
         f'            <img src="https://marimo.io/molab-shield.svg" alt="Open in molab" />\n'
-        f'          </a>\n'
-        f'        </div>\n'
+        f"          </a>\n"
+        f"        </div>\n"
         for nb in notebooks
     )
     start = "<!-- notebooks:start -->"
@@ -87,7 +100,8 @@ def main():
     DOCS_DIR.mkdir(exist_ok=True)
 
     py_files = sorted(
-        p for p in NOTEBOOKS_DIR.glob("*.py")
+        p
+        for p in NOTEBOOKS_DIR.glob("*.py")
         if re.match(r"^\d+_", p.name) and not p.stem.endswith("_old")
     )
 
@@ -104,7 +118,14 @@ def main():
         number = m.group(1) if m else "?"
         molab_url = f"{MOLAB_BASE}/notebooks/{py_path.name}"
         if export_notebook(py_path, out_html):
-            notebooks.append({"href": f"{py_path.stem}.html", "title": title, "number": number, "molab_url": molab_url})
+            notebooks.append(
+                {
+                    "href": f"{py_path.stem}.html",
+                    "title": title,
+                    "number": number,
+                    "molab_url": molab_url,
+                }
+            )
 
     inject_notebooks(notebooks)
     print(f"Updated docs/index.html with {len(notebooks)} notebook(s)")
