@@ -1,97 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ngio Workshop</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="badge">Workshop</div>
-      <h1>ngio Workshop</h1>
-      <p class="subtitle">
-        Hands-on notebooks for learning the basics of <a href="https://github.com/fractal-analytics-platform/ngio">ngio</a>.
-      </p>
-    </div>
-  </header>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ngio Workshop</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header>
+            <div class="header-inner">
+                <div class="badge">Workshop</div>
+                <h1>ngio Workshop</h1>
+                <p class="subtitle">
+                    Hands-on notebooks for learning the basics of
+                    <a href="https://github.com/fractal-analytics-platform/ngio"
+                        >ngio</a
+                    >.
+                </p>
+            </div>
+        </header>
 
-  <main>
-    <section class="install">
-      <div class="section-label">Running the Notebooks</div>
-      <div class="run-options">
-        <div class="run-option">
-          <div class="run-option-label">Locally</div>
-          <p>The notebooks are self-contained and manage their own dependencies. You only need <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed.</p>
-          <p>On Unix-like systems (Linux, macOS):</p>
-          <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
-          <p>and, on Windows:</p>
-          <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
-          <p>Then clone the repository and launch a notebook:</p>
-          <pre><code>git clone https://github.com/BioVisionCenter/ngio-workshop.git
+        <main>
+            <section class="install">
+                <div class="section-label">Running the Notebooks</div>
+                <div class="run-options">
+                    <div class="run-option">
+                        <div class="run-option-label">Locally</div>
+                        <p>
+                            The notebooks are self-contained and manage their
+                            own dependencies. You only need
+                            <a
+                                href="https://docs.astral.sh/uv/getting-started/installation/"
+                                >uv</a
+                            >
+                            installed.
+                        </p>
+                        <p>On Unix-like systems (Linux, macOS):</p>
+                        <pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
+                        <p>and, on Windows:</p>
+                        <pre><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code></pre>
+                        <p>Then clone the repository and launch a notebook:</p>
+                        <pre><code>git clone https://github.com/BioVisionCenter/ngio-workshop.git
 cd ngio-workshop
 uvx marimo edit --sandbox notebooks/&lt;notebook&gt;.py</code></pre>
-          <p>On first run uv creates an isolated environment and installs dependencies. This takes a minute; subsequent runs are instant.</p>
-        </div>
-        <div class="run-option">
-          <div class="run-option-label">In the cloud</div>
-          <p>Click the Open in molab badge next to any notebook below to run it in your browser via <a href="https://molab.marimo.io">molab</a>. No local setup required — a free account is needed to execute cells.</p>
-          <p><strong>Heads up:</strong> if a molab tab sits idle for a long time, or you navigate away and back, you may see errors. Close the tab and reopen the notebook.</p>
-        </div>
-        <div class="run-option">
-          <div class="run-option-label">Follow along</div>
-          <p>The notebooks below link to a static read-only version — no account needed, but you won't be able to modify or execute cells.</p>
-        </div>
-      </div>
-    </section>
+                        <p>
+                            On first run uv creates an isolated environment and
+                            installs dependencies. This takes a minute;
+                            subsequent runs are instant.
+                        </p>
+                    </div>
+                    <div class="run-option">
+                        <div class="run-option-label">In the cloud</div>
+                        <p>
+                            Click the Open in molab badge next to any notebook
+                            below to run it in your browser via
+                            <a href="https://molab.marimo.io">molab</a>. No
+                            local setup required — a free account is needed to
+                            execute cells.
+                        </p>
+                        <p>
+                            <strong>Heads up:</strong> if a molab tab sits idle
+                            for a long time, or you navigate away and back, you
+                            may see errors. Close the tab and reopen the
+                            notebook.
+                        </p>
+                    </div>
+                    <div class="run-option">
+                        <div class="run-option-label">Follow along</div>
+                        <p>
+                            The notebooks below link to a static read-only
+                            version — no account needed, but you won't be able
+                            to modify or execute cells.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-    <section class="notebooks">
-      <div class="section-label">Notebooks</div>
-      <div class="nb-list">
-        <!-- notebooks:start -->
-        <div class="nb-row">
-          <a class="nb-card" href="1_ngio_basics.html">
-            <span class="nb-num">1</span>
-            <span class="nb-title">Introduction to ngio</span>
-            <span class="nb-arrow">&#8594;</span>
-          </a>
-          <a class="nb-molab-btn" href="https://molab.marimo.io/github/BioVisionCenter/ngio-workshop/blob/main/notebooks/1_ngio_basics.py" target="_blank" rel="noopener">
-            <img src="https://marimo.io/molab-shield.svg" alt="Open in molab" />
-          </a>
-        </div>
-        <div class="nb-row">
-          <a class="nb-card" href="2_iterators.html">
-            <span class="nb-num">2</span>
-            <span class="nb-title">Iterators in ngio</span>
-            <span class="nb-arrow">&#8594;</span>
-          </a>
-          <a class="nb-molab-btn" href="https://molab.marimo.io/github/BioVisionCenter/ngio-workshop/blob/main/notebooks/2_iterators.py" target="_blank" rel="noopener">
-            <img src="https://marimo.io/molab-shield.svg" alt="Open in molab" />
-          </a>
-        </div>
-        <!-- notebooks:end -->
-      </div>
-    </section>
+            <section class="notebooks">
+                <div class="section-label">Notebooks</div>
+                <div class="nb-list">
+                    <!-- notebooks:start -->
+                    <div class="nb-row">
+                        <a class="nb-card" href="1_ngio_basics.html">
+                            <span class="nb-num">1</span>
+                            <span class="nb-title">Introduction to ngio</span>
+                            <span class="nb-arrow">&#8594;</span>
+                        </a>
+                        <a
+                            class="nb-molab-btn"
+                            href="https://molab.marimo.io/github/BioVisionCenter/ngio-workshop/blob/main/notebooks/1_ngio_basics.py"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <img
+                                src="https://marimo.io/molab-shield.svg"
+                                alt="Open in molab"
+                            />
+                        </a>
+                    </div>
+                    <div class="nb-row">
+                        <a class="nb-card" href="2_iterators.html">
+                            <span class="nb-num">2</span>
+                            <span class="nb-title">Iterators in ngio</span>
+                            <span class="nb-arrow">&#8594;</span>
+                        </a>
+                        <a
+                            class="nb-molab-btn"
+                            href="https://molab.marimo.io/github/BioVisionCenter/ngio-workshop/blob/main/notebooks/2_iterators.py"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <img
+                                src="https://marimo.io/molab-shield.svg"
+                                alt="Open in molab"
+                            />
+                        </a>
+                    </div>
+                    <!-- notebooks:end -->
+                </div>
+            </section>
 
-    <section class="slides">
-      <div class="section-label">Slides</div>
-      <div class="nb-row">
-        <a class="nb-card" href="https://drive.google.com/file/d/1IRxC4qD2LvIBcGzyqdWbFsb1DHFXVbIC/view?usp=sharing" target="_blank" rel="noopener">
-          <span class="nb-num">PDF</span>
-          <span class="nb-title">Workshop Slides</span>
-          <span class="nb-arrow">&#8594;</span>
-        </a>
-      </div>
-    </section>
-  </main>
+            <section class="slides">
+                <div class="section-label">Slides</div>
+                <div class="nb-row">
+                    <a
+                        class="nb-card"
+                        href="https://drive.google.com/drive/folders/1aftNzzjBWlpHYBK7-nkfO0A1InY1fW_g?usp=sharing"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <span class="nb-num">PDF</span>
+                        <span class="nb-title">Workshop Slides</span>
+                        <span class="nb-arrow">&#8594;</span>
+                    </a>
+                </div>
+            </section>
+        </main>
 
-  <footer>
-    Built with <a href="https://marimo.io">marimo</a> &amp;
-    <a href="https://docs.astral.sh/uv/">uv</a>.
-  </footer>
-</body>
+        <footer>
+            Built with <a href="https://marimo.io">marimo</a> &amp;
+            <a href="https://docs.astral.sh/uv/">uv</a>.
+        </footer>
+    </body>
 </html>
