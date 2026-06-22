@@ -46,4 +46,4 @@ A static version of the notebooks is available in the [documentation](https://bi
 
 ## Slides
 
-You can find the slides for the workshop as PDF [here](https://drive.google.com/file/d/1IRxC4qD2LvIBcGzyqdWbFsb1DHFXVbIC/view?usp=sharing).
+You can find the slides for the workshop as PDF [here](https://drive.google.com/drive/folders/1aftNzzjBWlpHYBK7-nkfO0A1InY1fW_g?usp=sharing).
