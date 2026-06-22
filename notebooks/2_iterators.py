@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "ngio==0.5.9",
+#     "ngio==0.5.12",
 #     "marimo",
 #     "matplotlib",
 #     "scikit-image",
@@ -12,7 +12,7 @@
 
 import marimo
 
-__generated_with = "0.23.4"
+__generated_with = "0.23.10"
 app = marimo.App(
     width="full",
     layout_file="layouts/2_iterators.grid.json",
@@ -782,6 +782,11 @@ def _(
         title="Stateful iter_as_numpy — running max_label in the loop",
         axes_order="yx",
     )
+    return
+
+
+@app.cell
+def _():
     return
 
 

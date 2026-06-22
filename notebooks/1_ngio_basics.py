@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "ngio==0.5.9",
+#     "ngio==0.5.12",
 #     "marimo",
 #     "matplotlib",
 #     "scikit-image",
